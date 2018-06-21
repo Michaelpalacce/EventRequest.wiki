@@ -23,7 +23,10 @@ There are 2 predefined transport layers:
 * * * [LOG_LEVELS.info]		: 'blue',
 * * * [LOG_LEVELS.verbose]	: 'cyan',
 * * * [LOG_LEVELS.debug]	: 'white'
+
 * **File**
+* * Accepted options:
+* * - filePath - String - the location of the file to log to -> if it is not provided the transport will not log
 
 
 ### Default log levels:
