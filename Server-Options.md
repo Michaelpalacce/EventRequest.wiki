@@ -26,21 +26,35 @@ When adding a Route the **server.add(route)** can be used
 Middlewares can be added by **server.use('middlewareName', middlewareOptions)**
 
 Available middleware:
-* logger 
+* logger -> Sets up the logger
 * * Accepted options:
-* * logger - Logger - which must be provided in order for the logger to be added and must be an instance of Logger
+* * - logger - Logger - which must be provided in order for the logger to be added and must be an instance of Logger
 
 * setFileStream
 
-* templatingEngine
+* templatingEngine -> Sets the templating engine
 * * Accepted options:
-* * engine - TemplatingEngine - the templating engine to be used. Must be an instance of TemplatingEngine defaults to BaseTemplatingEngine
-* * options - Object - the options to be passed to the engine
+* * - engine - TemplatingEngine - the templating engine to be used. Must be an instance of TemplatingEngine defaults to BaseTemplatingEngine
+* * - options - Object - the options to be passed to the engine
 
-* session
+* session -> Adds one or many SecurityManager descendants 
 * * Accepted options:
 * * - sessionName - String - the session name ( aka cookie name ) - Defaults to sid
 * * - authenticationRoute - String - The route on which authentication should happen ! Required
 * * - tokenExpiration - Number - The Time to keep the tokens before they expire - Defaults to 0 which is forever
 * * - authenticationCallback - Function - The callback to be called when authentication has to happen. This callback must return a boolean - Defaults to ()=>{ return false; };
-* * - managers - Array - The managers to be added to the security ( they have 2 parameters : instance which must be an instance of SecurityManager and options which are options to be passed to that specific manager only - Defaults to { instance : AuthenticationManager }, { instance : SessionAuthenticationManager }, { instance : LoginManager }, { instance : SessionSaveManager },
+* * - managers - Array - The managers to be added to the security ( they have 2 parameters : instance which must be an instance of SecurityManager and options which are options to be passed to that specific manager only - Defaults to { instance : AuthenticationManager }, { instance : SessionAuthenticationManager }, { instance : LoginManager }, { instance : SessionSaveManager } if default is passed to the array
+
+* bodyParser -> Adds one or many BodyParser descendants 
+* * Accepted options:
+* * - parsers - Array - Array of BodyParser descendants. If the array has a key default these parsers will be added:  { instance : FormBodyParser }, { instance : MultipartFormParser }, { instance : JsonBodyParser }
+
+* parseCookies -> Parses cookies and saves them to event.cookies
+
+* addStaticPath -> adds static resource path
+* * Accepted options:
+* * - path - String - The path to make available 
+
+* timeout -> Adds a timeout to the request
+* * Accepted options:
+* * - timeout - Number - the time after which the request should timeout
