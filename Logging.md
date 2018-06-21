@@ -16,12 +16,13 @@ There are 2 predefined transport layers:
 * **Console** 
 * * Accepted options:
 * * - color - Boolean - Whether the log should be colored -> Defaults to true
-* * - logColors - Object - The colors to use -> Defaults to [LOG_LEVELS.error]		: 'red',
-	[LOG_LEVELS.warning]	: 'yellow',
-	[LOG_LEVELS.notice]		: 'green',
-	[LOG_LEVELS.info]		: 'blue',
-	[LOG_LEVELS.verbose]	: 'cyan',
-	[LOG_LEVELS.debug]		: 'white'
+* * - logColors - Object - The colors to use -> Defaults to 
+* * * [LOG_LEVELS.error]	: 'red',
+* * * [LOG_LEVELS.warning]	: 'yellow',
+* * * [LOG_LEVELS.notice]	: 'green',
+* * * [LOG_LEVELS.info]		: 'blue',
+* * * [LOG_LEVELS.verbose]	: 'cyan',
+* * * [LOG_LEVELS.debug]	: 'white'
 * **File**
 
 
