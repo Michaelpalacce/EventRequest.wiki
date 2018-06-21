@@ -23,6 +23,14 @@ The server has 2 ways of adding routes/middleware
 
 When adding a Route the **server.add(route)** can be used
 
+route accepts 3 parameters:
+* handler - Function - The callback function ! Required
+* route - String|RegExp - The route to match - optional if omitted the handler will be called on every request
+* method - String|Array - The method(s) to be matched for the route - optional if omitted the handler will be called on every request as long as the route matches
+
+
+***
+
 Middlewares can be added by **server.use('middlewareName', middlewareOptions)**
 
 Available middleware:
