@@ -17,3 +17,8 @@ The server constructor accepts the following options:
 **errorHandler** - ErrorHandler - The error handler to be called when an error occurs inside of the EventRequest -> Defaults to base errorHandler
 
 # The server is started by calling server.start();
+
+***
+The server has 2 ways of adding routes/middleware
+When adding a Route the **server.add(route)** can be used
+Middlewares can be added by **server.use('middlewareName', middlewareOptions)**
