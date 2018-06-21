@@ -20,5 +20,12 @@ The server constructor accepts the following options:
 
 ***
 The server has 2 ways of adding routes/middleware
+
 When adding a Route the **server.add(route)** can be used
+
 Middlewares can be added by **server.use('middlewareName', middlewareOptions)**
+
+Available middleware:
+* logger 
+* * Accepted options:
+
