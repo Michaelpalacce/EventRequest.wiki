@@ -28,4 +28,11 @@ Middlewares can be added by **server.use('middlewareName', middlewareOptions)**
 Available middleware:
 * logger 
 * * Accepted options:
+* * logger - Logger - which must be provided in order for the logger to be added and must be an instance of Logger
 
+* setFileStream
+
+* templatingEngine
+* * Accepted options:
+* * engine - TemplatingEngine - the templating engine to be used. Must be an instance of TemplatingEngine defaults to BaseTemplatingEngine
+* * options - Object - the options to be passed to the engine
