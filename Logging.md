@@ -8,3 +8,11 @@ Accepted options:
 * **capture** - Boolean - Whether to attach event listeners for process.on uncaughtException and unhandledRejection - Defaults to true
 * **dieOnCapture** - Boolean - If the process should exit in case of a caught exception -> Defaults to true
 * **unhandledExceptionLevel** - Number - What level should the unhandled exceptions be logged at -> Defaults to error
+
+### Default log levels:
+	error	: 100,
+	warning	: 200,
+	notice	: 300,
+	info	: 400,
+	verbose	: 500,
+	debug	: 600
