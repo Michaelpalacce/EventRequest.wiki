@@ -36,3 +36,11 @@ Available middleware:
 * * Accepted options:
 * * engine - TemplatingEngine - the templating engine to be used. Must be an instance of TemplatingEngine defaults to BaseTemplatingEngine
 * * options - Object - the options to be passed to the engine
+
+* session
+* * Accepted options:
+* * - sessionName - String - the session name ( aka cookie name ) - Defaults to sid
+* * - authenticationRoute - String - The route on which authentication should happen ! Required
+* * - tokenExpiration - Number - The Time to keep the tokens before they expire - Defaults to 0 which is forever
+* * - authenticationCallback - Function - The callback to be called when authentication has to happen. This callback must return a boolean - Defaults to ()=>{ return false; };
+* * - managers - Array - The managers to be added to the security ( they have 2 parameters : instance which must be an instance of SecurityManager and options which are options to be passed to that specific manager only - Defaults to { instance : AuthenticationManager }, { instance : SessionAuthenticationManager }, { instance : LoginManager }, { instance : SessionSaveManager },
