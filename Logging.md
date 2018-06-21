@@ -1,6 +1,6 @@
 The Loggur can be accessed by directly from the server { Loggur }
 
-Accepted options:
+The Loggur can be used to create Loggers which accept the following options:
 * **serverName** - String - The name of the server to be concatenated with the uniqueId - Defaults to empty
 * **transports** - Array - Array of the transports to be added to the logger - Defaults to empty
 * **logLevel** - Number - The log severity level -> Defaults to error
@@ -9,6 +9,22 @@ Accepted options:
 * **dieOnCapture** - Boolean - If the process should exit in case of a caught exception -> Defaults to true
 * **unhandledExceptionLevel** - Number - What level should the unhandled exceptions be logged at -> Defaults to error
 
+Loggers can be added to the main instance of the Loggur who later can be used by: Loggur.log and will call all added Loggers
+
+Each Logger can have it's own transport layers.
+There are 2 predefined transport layers:
+* **Console** 
+* * Accepted options:
+* * - color - Boolean - Whether the log should be colored -> Defaults to true
+* * - logColors - Object - The colors to use -> Defaults to [LOG_LEVELS.error]		: 'red',
+	[LOG_LEVELS.warning]	: 'yellow',
+	[LOG_LEVELS.notice]		: 'green',
+	[LOG_LEVELS.info]		: 'blue',
+	[LOG_LEVELS.verbose]	: 'cyan',
+	[LOG_LEVELS.debug]		: 'white'
+* **File**
+
+
 ### Default log levels:
 	error	: 100,
 	warning	: 200,
@@ -16,3 +32,6 @@ Accepted options:
 	info	: 400,
 	verbose	: 500,
 	debug	: 600
+
+When logging an object can be passed that accepts 2 options: level, message. Alternatively a string can be passed which will be interpreted as an error
+
